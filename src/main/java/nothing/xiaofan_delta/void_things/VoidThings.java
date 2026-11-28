@@ -45,7 +45,7 @@ public class VoidThings {
 
 	// 记录注册日志
 	public static void registerLog(String registerType) {
-		LOGGER.info("{} {} 已注册！", NAME, registerType);
+		LOGGER.info("[{}] Registered {}", NAME, registerType);
 	}
 
 	public VoidThings(FMLJavaModLoadingContext context) {
@@ -77,7 +77,7 @@ public class VoidThings {
 	// 通用初始化 (FMLCommonSetupEvent)
 	private void commonSetup(final FMLCommonSetupEvent event) {
 		event.enqueueWork(() -> {
-			LOGGER.info("{} 通用初始化完成！", NAME);
+			LOGGER.info("[{}] Common setup complete", NAME);
 		});
 	}
 
@@ -91,7 +91,7 @@ public class VoidThings {
 	// 服务端事件 (@SubscribeEvent)
 	@SubscribeEvent
 	public void onServerStarting(ServerStartingEvent event) {
-		LOGGER.info("{} 服务端启动！", NAME);
+		LOGGER.info("[{}] Server opened", NAME);
 	}
 
 	// 客户端事件 (@EventBusSubscriber)
@@ -99,7 +99,7 @@ public class VoidThings {
 	public static class ClientModEvents {
 		@SubscribeEvent
 		public static void onClientSetup(FMLClientSetupEvent event) {
-			LOGGER.info("{} 客户端初始化完成！", NAME);
+			LOGGER.info("[{}] Client setup complete", NAME);
 		}
 	}
 }

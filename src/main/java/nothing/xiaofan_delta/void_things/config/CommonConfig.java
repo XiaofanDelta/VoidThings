@@ -65,7 +65,7 @@ public class CommonConfig {
 				.filter(Objects::nonNull)
 				.collect(Collectors.toSet());
 
-		LOGGER.info("【无物】配置已加载！");
-		LOGGER.info("  - 可用交互物品: {}", VOID_BEDROCK_USABLE_ITEMS_SET);
+		LOGGER.info("[{}] Config loaded", VoidThings.NAME);
+		LOGGER.info("[{}] Void bedrock usable items set: {}", VoidThings.NAME, VOID_BEDROCK_USABLE_ITEMS_SET);
 	}
 }
