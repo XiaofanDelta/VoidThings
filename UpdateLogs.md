@@ -5,12 +5,13 @@
  - 新增 `void_things:egg` 落入原版水源的污染交互
  - 迁移数据生成, 统一生成方块状态/模型/战利品表/语言文件
  - 更新协作文档 `CONTRIBUTING.md`, 新增版本管理、Dev 模式、Git 提交与叙事规范
- - 新增 `docs/TODO.md`, 记录待修复的硬编码英文名问题
+ - 新增 `docs/TODO.md`, 记录开发待办与已知问题
  - 规范 `docs/Main.md` 排版, 移除标题 emoji, 统一半角标点并修正链接与颜色代码
  - 将 `docs/Main.md` 的开发待办迁移至 `docs/TODO.md`
  - 新增 `docs/Agent.md`, 说明新对话的阅读顺序与 `.dsh-tools` 用途
  - 新增 `docs/MCR-Legacy/`, 归档旧 MCreator 工程 `more_item` 的设定、可复用脚本与移植说明
  - 更新 `docs/MCR-Legacy/`, 标注原工程已删除, 新增 `Textures.md` 记录贴图来源、现存情况与重绘计划
+ - 修正语言文本与“静态贴图”的文档口径 (`CONTRIBUTING.md`、`docs/TODO.md`、`docs/Agent.md`、`docs/Main.md`)
  - 修复部分方块因遮挡剔除异常导致相邻面缺失的问题
 
 ## 0.0.2
@@ -34,12 +35,13 @@
  - Added `void_things:egg` contamination when dropped into vanilla water
  - Migrated data generation for blockstates/models/loot/lang
  - Updated the `CONTRIBUTING.md` collaboration guide with versioning, dev mode, commit and narrative rules
- - Added `docs/TODO.md` to track hardcoded language names
+ - Added `docs/TODO.md` to track development TODOs and known issues
  - Normalized `docs/Main.md` formatting, removed heading emojis, unified punctuation and fixed links/color codes
  - Moved development TODOs from `docs/Main.md` to `docs/TODO.md`
  - Added `docs/Agent.md` for the reading order and `.dsh-tools` usage
  - Added `docs/MCR-Legacy/` archiving the legacy MCreator project `more_item` with its settings, reusable scripts and porting notes
  - Updated `docs/MCR-Legacy/` to mark the original project as deleted and added `Textures.md` for texture provenance, current coverage and redraw plans
+ - Clarified the wording for language text and "static texture" in `CONTRIBUTING.md`, `docs/TODO.md`, `docs/Agent.md` and `docs/Main.md`
  - Fixed missing adjacent faces on some blocks caused by incorrect occlusion culling
 
 ## 0.0.2

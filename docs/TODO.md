@@ -46,10 +46,10 @@
 ## 收尾与验证
 
 - [ ] 生成 1.0.0 完整 jar (`gradlew build`), 确认 `mods.toml` 版本为 1.0.0.
-- [ ] 文档同步: `docs/Main.md` 的水描述改为当前流动水实现; `docs/Agent.md` 中已过时的 lang 待修复说明同步更新.
+- [ ] 文档校对: 确认 `docs/Main.md` 中的“静态”均指贴图纹理不动态, 不表示流体不流动 (水使用 `ForgeFlowingFluid`, 实际会流动).
 
 ## 已确认非待办
 
-- Datagen 的语言 provider 使用 Java 字符串生成 `en_us.json` / `zh_cn.json`, 属于数据生成, 不算运行时硬编码 lang.
+- Datagen 的语言 provider 与注册链上的 `.lang(...)` 都只是数据生成的输入, 生成的 `en_us.json` / `zh_cn.json` 不属于运行时硬编码 lang.
 - `void_things:water` 不加入 `minecraft:water` 标签: 避免触发原版溺水、游泳、珊瑚等判定, 这是刻意设计.
-- 水使用 `ForgeFlowingFluid` 流动实现, 不是静态水; 旧文档中的“静态水”描述需要按上条收尾项同步.
+- 水使用 `ForgeFlowingFluid` 流动实现; `docs/Main.md` 中的"静态"指贴图纹理不动态, 与流动行为无关, 两者不冲突.

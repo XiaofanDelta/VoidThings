@@ -124,7 +124,7 @@ p -> properties.stacksTo(4) // ×
 
 **第二十条** 除 `char` 类型外, 一律使用双引号 `""`; 禁止用单引号表示字符串.
 
-**第二十一条** 十六进制数必须以 `0x` 开头, 字母使用大写, 颜色值写满 6 位, 例: `0x2B103D`.
+**第二十一条** 十六进制数必须以 `0x` 开头, 字母使用大写, 颜色值写满 6 位 (RGB) / 8 位 (ARGB), 例: `0x2B103D`、`0xFF0000FF`.
 
 **第二十二条** 方法 / 构造器参数需要换行时, 必须每个参数独占一行; 要么全部写在一行:
 
@@ -229,16 +229,16 @@ public final class VTBlocks {
 
 ## 第七章 语言文件与叙事规范
 
-**第三十九条** **严禁** 在 Java 代码或注册链中硬编码面向玩家的语言文本, 包括但不限于:
+**第三十九条** **严禁** 在 Java 代码中硬编码面向玩家的语言文本, 包括但不限于:
 
-- 使用 `.lang("Music Disc")` 直接写死英文名
 - 使用 `Component.literal("...")` 承载面向玩家的字面量文本
+- 在物品 / 方块的构造参数、事件处理或 GUI 绘制中直接写英文名
 
-若检查有例外或待修复清单写在 [docs/TODO.md](./docs/TODO.md) 内, 之后统一修改.
+注册链上的 `.lang(...)` 由 Registrate 在 datagen 时写入 `en_us.json`, 属于数据生成输入, 不在此列 (见第四十一条).
 
-**第四十条** 语言文本统一由 datagen 生成: 在 `datagen/language/type` 下通过 `LanguageGenerate.addItem` / `addBlock` / `addEffect` / `addRaw` 声明, 由 `VTChineseLanguageProvider` 输出 `zh_cn.json`, 由 Registrate 输出 `en_us.json`.
+**第四十条** 语言文本统一由 datagen 生成: 英文可由注册链的 `.lang(...)` 提供 (由 Registrate 输出 `en_us.json`), 其余在 `datagen/language/type` 下通过 `LanguageGenerate.addItem` / `addBlock` / `addEffect` / `addRaw` 声明, 由 `VTChineseLanguageProvider` 输出 `zh_cn.json`. 同一翻译键的英文与中文应成对声明, 避免只生成一种语言.
 
-**第四十一条** datagen 生成的 `.json` 会在构建时一并打入模组 jar 文件, 因此 **不属于硬编码**; 判断标准是文本是否来自源码中的字符串字面量, 而不是文件是否位于 jar 内.
+**第四十一条** datagen 生成的 `.json` 会在构建时一并打入模组 jar 文件, 因此 **不属于硬编码**; 判断标准是文本在运行时是否由源码中的字面量直接参与显示, 而不是文件是否位于 jar 内. `.lang(...)` 与 `LanguageGenerate` 中的文本都只是 datagen 的输入, 运行时读取的是生成的 lang 文件.
 
 **第四十二条** `.defaultLang()` 由注册 id 自动派生, 不属于硬编码, 仅可作为兜底; 正式文本仍必须在 datagen 中声明.
 
