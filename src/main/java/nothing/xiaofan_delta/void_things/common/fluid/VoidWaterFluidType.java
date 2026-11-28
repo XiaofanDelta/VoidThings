@@ -26,9 +26,4 @@ public class VoidWaterFluidType extends BasicFluidType {
 	public ResourceLocation getFlowingTexture() {
 		return flowingTexture;
 	}
-
-	@Override
-	public int getTintColor() {
-		return super.getTintColor();
-	}
 }
