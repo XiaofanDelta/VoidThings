@@ -15,6 +15,7 @@ import nothing.xiaofan_delta.void_things.VoidThings;
 import nothing.xiaofan_delta.void_things.common.register.VTBlocks;
 import nothing.xiaofan_delta.void_things.common.register.VTItems;
 import nothing.xiaofan_delta.void_things.common.register.VTMusicDisc;
+import nothing.xiaofan_delta.void_things.utils.NamespaceUtils;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -25,23 +26,23 @@ import java.util.concurrent.CompletableFuture;
  * 直接从 {@link VTBlockTagsProvider} 复制, 其余物品标签单独声明.
  */
 public class VTItemTagsProvider extends ItemTagsProvider {
-	public static final TagKey<Item> FORGE_GLASS = itemTag("forge", "glass");
-	public static final TagKey<Item> FORGE_STONE = itemTag("forge", "stone");
-	public static final TagKey<Item> FORGE_STORAGE_BLOCKS = itemTag("forge", "storage_blocks");
-	public static final TagKey<Item> FORGE_EGGS = itemTag("forge", "eggs");
-	public static final TagKey<Item> FORGE_INGOTS = itemTag("forge", "ingots");
-	public static final TagKey<Item> FORGE_NUGGETS = itemTag("forge", "nuggets");
-	public static final TagKey<Item> FORGE_PLATES = itemTag("forge", "plates");
-	public static final TagKey<Item> FORGE_RODS = itemTag("forge", "rods");
+	public static final TagKey<Item> FORGE_GLASS = itemTag(NamespaceUtils.FORGE, "glass");
+	public static final TagKey<Item> FORGE_STONE = itemTag(NamespaceUtils.FORGE, "stone");
+	public static final TagKey<Item> FORGE_STORAGE_BLOCKS = itemTag(NamespaceUtils.FORGE, "storage_blocks");
+	public static final TagKey<Item> FORGE_EGGS = itemTag(NamespaceUtils.FORGE, "eggs");
+	public static final TagKey<Item> FORGE_INGOTS = itemTag(NamespaceUtils.FORGE, "ingots");
+	public static final TagKey<Item> FORGE_NUGGETS = itemTag(NamespaceUtils.FORGE, "nuggets");
+	public static final TagKey<Item> FORGE_PLATES = itemTag(NamespaceUtils.FORGE, "plates");
+	public static final TagKey<Item> FORGE_RODS = itemTag(NamespaceUtils.FORGE, "rods");
 
-	public static final TagKey<Item> MINECRAFT_LEAVES = itemTag("minecraft", "leaves");
-	public static final TagKey<Item> MINECRAFT_LOGS = itemTag("minecraft", "logs");
-	public static final TagKey<Item> MINECRAFT_PLANKS = itemTag("minecraft", "planks");
-	public static final TagKey<Item> MINECRAFT_STONE_BRICKS = itemTag("minecraft", "stone_bricks");
-	public static final TagKey<Item> MINECRAFT_MUSIC_DISCS = itemTag("minecraft", "music_discs");
-	public static final TagKey<Item> MINECRAFT_TRIM_TEMPLATES = itemTag("minecraft", "trim_templates");
+	public static final TagKey<Item> MINECRAFT_LEAVES = itemTag(NamespaceUtils.MINECRAFT, "leaves");
+	public static final TagKey<Item> MINECRAFT_LOGS = itemTag(NamespaceUtils.MINECRAFT, "logs");
+	public static final TagKey<Item> MINECRAFT_PLANKS = itemTag(NamespaceUtils.MINECRAFT, "planks");
+	public static final TagKey<Item> MINECRAFT_STONE_BRICKS = itemTag(NamespaceUtils.MINECRAFT, "stone_bricks");
+	public static final TagKey<Item> MINECRAFT_MUSIC_DISCS = itemTag(NamespaceUtils.MINECRAFT, "music_discs");
+	public static final TagKey<Item> MINECRAFT_TRIM_TEMPLATES = itemTag(NamespaceUtils.MINECRAFT, "trim_templates");
 
-	public static final TagKey<Item> TREE_LOGS = itemTag(VoidThings.MODID, "tree_logs");
+	public static final TagKey<Item> TREE_LOGS = itemTag(VoidThings.MODID, "tree_logs"); // 合成材料标签, 可以合成 4 个木板
 	public static final TagKey<Item> EMPTY_THINGS = itemTag(VoidThings.MODID, "empty_things");
 	public static final TagKey<Item> SMITHING_TEMPLATES = itemTag(VoidThings.MODID, "smithing_templates");
 
