@@ -66,7 +66,7 @@ public class VoidThingsJEIPlugin implements IModPlugin {
 			// 获取物品实例
 			Item toolItem = ForgeRegistries.ITEMS.getValue(ResourceLocation.parse(toolId));
 			if (toolItem == null) {
-				VoidThings.LOGGER.warn("配置中的物品 '{}' 不存在，跳过！", toolId);
+				VoidThings.LOGGER.warn("Item '{}' from config does not exist, skipping", toolId);
 				continue;
 			}
 

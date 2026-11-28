@@ -39,6 +39,6 @@ public final class VTEffects {
 	}
 
 	public static void register() {
-		VoidThings.registerLog("药水效果");
+		VoidThings.registerLog("effects");
 	}
 }

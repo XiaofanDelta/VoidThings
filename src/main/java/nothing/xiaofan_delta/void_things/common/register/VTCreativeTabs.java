@@ -30,6 +30,6 @@ public final class VTCreativeTabs {
 	}
 
 	public static void register() {
-		VoidThings.registerLog("创造模式标签页");
+		VoidThings.registerLog("creative tabs");
 	}
 }

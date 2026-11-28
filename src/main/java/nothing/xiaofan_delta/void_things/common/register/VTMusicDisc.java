@@ -45,6 +45,6 @@ public final class VTMusicDisc {
 	}
 
 	public static void register() {
-		VoidThings.registerLog("唱片");
+		VoidThings.registerLog("music discs");
 	}
 }

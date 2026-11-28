@@ -34,6 +34,6 @@ public final class VTFluids {
 	}
 
 	public static void register() {
-		VoidThings.registerLog("流体");
+		VoidThings.registerLog("fluids");
 	}
 }

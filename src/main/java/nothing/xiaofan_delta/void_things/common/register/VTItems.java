@@ -79,6 +79,6 @@ public final class VTItems {
 	}
 
 	public static void register() {
-		VoidThings.registerLog("物品");
+		VoidThings.registerLog("items");
 	}
 }

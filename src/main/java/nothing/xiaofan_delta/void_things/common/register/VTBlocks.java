@@ -293,6 +293,6 @@ public final class VTBlocks {
 	}
 
 	public static void register() {
-		VoidThings.registerLog("方块");
+		VoidThings.registerLog("blocks");
 	}
 }
