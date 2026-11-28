@@ -83,7 +83,7 @@ public class VoidThings {
 	// 添加水桶等非默认标签页内容
 	private void addCreative(BuildCreativeModeTabContentsEvent event) {
 		if (event.getTabKey().equals(VTCreativeTabs.getTabKey())) {
-			VTFluids.WATER.getBucket().ifPresent((item) -> event.accept(item));
+			VTFluids.WATER.getBucket().ifPresent(event::accept);
 		}
 	}
 

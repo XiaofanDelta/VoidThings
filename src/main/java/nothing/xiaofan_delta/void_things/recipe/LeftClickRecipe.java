@@ -8,6 +8,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 
 public class LeftClickRecipe implements Recipe<Container> {
 	private final ResourceLocation recipeId;
@@ -33,17 +34,17 @@ public class LeftClickRecipe implements Recipe<Container> {
 
 	// Recipe 方法
 	@Override
-	public ResourceLocation getId() {
+	public @NotNull ResourceLocation getId() {
 		return recipeId;
 	}
 
 	@Override
-	public RecipeSerializer<?> getSerializer() {
+	public @NotNull RecipeSerializer<?> getSerializer() {
 		return LeftClickRecipeSerializer.INSTANCE;
 	}
 
 	@Override
-	public RecipeType<?> getType() {
+	public @NotNull RecipeType<?> getType() {
 		return LeftClickRecipeType.INSTANCE;
 	}
 
@@ -55,7 +56,7 @@ public class LeftClickRecipe implements Recipe<Container> {
 	 * @return 始终 false
 	 */
 	@Override
-	public boolean matches(Container container, Level level) {
+	public boolean matches(@NotNull Container container, @NotNull Level level) {
 		return false; // 仅用于 JEI 显示
 	}
 
@@ -67,7 +68,7 @@ public class LeftClickRecipe implements Recipe<Container> {
 	 * @return 结果副本
 	 */
 	@Override
-	public ItemStack assemble(Container container, RegistryAccess registryAccess) {
+	public @NotNull ItemStack assemble(@NotNull Container container, @NotNull RegistryAccess registryAccess) {
 		return resultItem.copy();
 	}
 
@@ -78,7 +79,7 @@ public class LeftClickRecipe implements Recipe<Container> {
 	 * @return 结果副本
 	 */
 	@Override
-	public ItemStack getResultItem(RegistryAccess registryAccess) {
+	public @NotNull ItemStack getResultItem(@NotNull RegistryAccess registryAccess) {
 		return resultItem.copy();
 	}
 

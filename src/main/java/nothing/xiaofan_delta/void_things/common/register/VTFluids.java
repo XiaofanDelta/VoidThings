@@ -13,8 +13,7 @@ public final class VTFluids {
 						"water",
 						VoidThings.loadResource("block/fluid/water/still"),
 						VoidThings.loadResource("block/fluid/water/flowing"),
-						(properties, stillTexture, flowingTexture) ->
-								new VoidWaterFluidType(properties, stillTexture, flowingTexture)
+						VoidWaterFluidType::new
 				)
 				.properties((properties) -> properties
 						.density(1000)

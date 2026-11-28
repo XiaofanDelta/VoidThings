@@ -1,7 +1,6 @@
 package nothing.xiaofan_delta.void_things.common.fluid;
 
 import dev.celestiacraft.libs.api.register.fluid.BasicFluidType;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fluids.FluidType;
 
@@ -30,6 +29,6 @@ public class VoidWaterFluidType extends BasicFluidType {
 
 	@Override
 	public int getTintColor() {
-		return 0xFFFFFFFF;
+		return super.getTintColor();
 	}
 }

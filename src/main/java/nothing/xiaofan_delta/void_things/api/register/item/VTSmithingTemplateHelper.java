@@ -27,7 +27,7 @@ public class VTSmithingTemplateHelper {
 				"item",
 				ResourceLocation.fromNamespaceAndPath(VoidThings.MODID, description)
 		);
-	};
+	}
 
 	/**
 	 * 最简创建, 自动生成翻译键.

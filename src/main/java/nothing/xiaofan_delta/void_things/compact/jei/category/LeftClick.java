@@ -3,7 +3,6 @@ package nothing.xiaofan_delta.void_things.compact.jei.category;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
-import mezz.jei.api.gui.drawable.IDrawableStatic;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
@@ -18,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import nothing.xiaofan_delta.void_things.VoidThings;
 import nothing.xiaofan_delta.void_things.common.register.VTItems;
 import nothing.xiaofan_delta.void_things.recipe.LeftClickRecipe;
+import org.jetbrains.annotations.NotNull;
 
 public class LeftClick implements IRecipeCategory<LeftClickRecipe> {
 	public static final RecipeType<LeftClickRecipe> RECIPE_TYPE =
@@ -46,12 +46,12 @@ public class LeftClick implements IRecipeCategory<LeftClickRecipe> {
 	}
 
 	@Override
-	public RecipeType<LeftClickRecipe> getRecipeType() {
+	public @NotNull RecipeType<LeftClickRecipe> getRecipeType() {
 		return RECIPE_TYPE;
 	}
 
 	@Override
-	public Component getTitle() {
+	public @NotNull Component getTitle() {
 		return title;
 	}
 
@@ -67,7 +67,7 @@ public class LeftClick implements IRecipeCategory<LeftClickRecipe> {
 	}
 
 	@Override
-	public void setRecipe(IRecipeLayoutBuilder builder, LeftClickRecipe recipe, IFocusGroup focuses) {
+	public void setRecipe(IRecipeLayoutBuilder builder, LeftClickRecipe recipe, @NotNull IFocusGroup focuses) {
 		// 工具槽
 		builder.addSlot(RecipeIngredientRole.CATALYST, 47, 11)
 				.addItemStack(recipe.getTool());
@@ -86,7 +86,7 @@ public class LeftClick implements IRecipeCategory<LeftClickRecipe> {
 	}
 
 	@Override
-	public void draw(LeftClickRecipe recipe, IRecipeSlotsView slotsView, GuiGraphics graphics,
+	public void draw(@NotNull LeftClickRecipe recipe, @NotNull IRecipeSlotsView slotsView, @NotNull GuiGraphics graphics,
 	                 double mouseX, double mouseY) {
 		// 可在此绘制额外内容
 	}

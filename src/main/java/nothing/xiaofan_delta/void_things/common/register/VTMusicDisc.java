@@ -27,7 +27,7 @@ public final class VTMusicDisc {
 		);
 
 		MAN_RECORD_SPEC = RecordSpec.of(
-				() -> MAN_SOUND.get(),
+				MAN_SOUND,
 				15,
 				70 * 20
 		);
