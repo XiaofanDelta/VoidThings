@@ -78,7 +78,7 @@
 | :---------------------------------------------------------- | :------------------------------------------- | :------: | :-------------------------------------------------------------- |
 | `block/material/black_ingot_block.png`                      | `black_ingot_block.png`                      |   重绘   |                                                                 |
 | `block/material/white_ingot_block.png`                      | `white_block.png`                            |   重绘   | 旧 `more_item_ground.png` 与旧 `white_ingot_block` 同图, 已删除 |
-| `block/material/empty_ingot_blcok/top.png` 等 3 张          | `empty_ingot_block_{top,side,bottom}.png`    |   原稿   | 目录名拼写错误 (`blcok`)                                        |
+| `block/material/empty_ingot_block/top.png` 等 3 张          | `empty_ingot_block_{top,side,bottom}.png`    |   原稿   | 目录名拼写错误 (`blcok`) 已修复                                 |
 | `block/material/advanced_fuser/{top,bottom,side,front}.png` | `advanced_fuser_{top,bottom,side,front}.png` |   原稿   |                                                                 |
 | `block/material/unconverted/{black,white}/0.png` ~ `2.png`  | 无                                           |   自有   | 黑白化 `stage 0~2`, 旧工程未实现                                |
 | `block/material/iron.png`                                   | 无                                           | 另一 MCR | 来源工作区未归档                                                |
@@ -118,5 +118,5 @@
 
 1. 新增或重绘贴图后, 在本文件对应表中补一行, 并填写来源, 保持清单与仓库一致.
 2. 引用贴图时遵循 [CONTRIBUTING.md](../../CONTRIBUTING.md): 资源路径通过 `VoidThings.loadResource` / `VoidThings.loadGui` 生成, 不手写命名空间字符串.
-3. 目录名 `empty_ingot_blcok` 在正式注册前改为 `empty_ingot_block`, 并同步本文件与代码引用.
+3. 目录名 `empty_ingot_blcok` 已改为 `empty_ingot_block`, 并同步了本文件与代码引用.
 4. `block/ore/void_bedrock/empty_ore.png` 不属于空矿, 保留

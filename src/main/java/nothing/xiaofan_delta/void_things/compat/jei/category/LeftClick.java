@@ -1,4 +1,4 @@
-package nothing.xiaofan_delta.void_things.compact.jei.category;
+package nothing.xiaofan_delta.void_things.compat.jei.category;
 
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 
 import nothing.xiaofan_delta.void_things.VoidThings;
 import nothing.xiaofan_delta.void_things.common.register.VTItems;
-import nothing.xiaofan_delta.void_things.recipe.LeftClickRecipe;
+import nothing.xiaofan_delta.void_things.common.recipe.left_click.LeftClickRecipe;
 import org.jetbrains.annotations.NotNull;
 
 public class LeftClick implements IRecipeCategory<LeftClickRecipe> {

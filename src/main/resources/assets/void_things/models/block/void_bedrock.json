@@ -2,9 +2,9 @@
 	"texture_size": [64, 64],
 	"render_type": "cutout",
 	"textures": {
-		"empty_ore": "void_things:block/ore/void_bedrock/empty_ore",
+		"empty_ore": "void_things:block/void_bedrock",
 		"bedrock": "block/bedrock",
-		"particle": "block/bedrock"
+		"particle": "#bedrock"
 	},
 	"elements": [
 		{

@@ -1,9 +1,9 @@
 {
 	"parent": "minecraft:block/cube_bottom_top",
 	"textures": {
-		"bottom": "void_things:block/material/empty_ingot_blcok/bottom",
-		"top": "void_things:block/material/empty_ingot_blcok/top",
-		"side": "void_things:block/material/empty_ingot_blcok/side"
+		"bottom": "void_things:block/material/empty_ingot_block/bottom",
+		"top": "void_things:block/material/empty_ingot_block/top",
+		"side": "void_things:block/material/empty_ingot_block/side"
 	},
 	"render_type": "cutout_mipped"
 }

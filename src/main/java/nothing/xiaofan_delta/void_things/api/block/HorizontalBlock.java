@@ -1,4 +1,4 @@
-package nothing.xiaofan_delta.void_things.common.block;
+package nothing.xiaofan_delta.void_things.api.block;
 
 import dev.celestiacraft.libs.api.register.block.BasicBlock;
 import dev.celestiacraft.libs.api.register.block.BlockFacing;

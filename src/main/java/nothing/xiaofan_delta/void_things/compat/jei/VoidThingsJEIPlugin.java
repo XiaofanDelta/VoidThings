@@ -1,4 +1,4 @@
-package nothing.xiaofan_delta.void_things.compact.jei;
+package nothing.xiaofan_delta.void_things.compat.jei;
 
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -17,9 +17,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 import nothing.xiaofan_delta.void_things.VoidThings;
 import nothing.xiaofan_delta.void_things.common.register.VTBlocks;
 import nothing.xiaofan_delta.void_things.common.register.VTItems;
-import nothing.xiaofan_delta.void_things.compact.jei.category.LeftClick;
+import nothing.xiaofan_delta.void_things.compat.jei.category.LeftClick;
 import nothing.xiaofan_delta.void_things.config.CommonConfig;
-import nothing.xiaofan_delta.void_things.recipe.LeftClickRecipe;
+import nothing.xiaofan_delta.void_things.common.recipe.left_click.LeftClickRecipe;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,4 +1,4 @@
-package nothing.xiaofan_delta.void_things.recipe;
+package nothing.xiaofan_delta.void_things.common.recipe.left_click;
 
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceLocation;

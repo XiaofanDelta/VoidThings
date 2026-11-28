@@ -6,7 +6,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import nothing.xiaofan_delta.void_things.VoidThings;
-import nothing.xiaofan_delta.void_things.common.block.HorizontalBlock;
+import nothing.xiaofan_delta.void_things.api.block.HorizontalBlock;
 import nothing.xiaofan_delta.void_things.common.register.block.VoidBedrockBlock;
 
 public final class VTBlocks {
