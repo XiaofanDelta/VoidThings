@@ -16,19 +16,27 @@ import java.util.concurrent.CompletableFuture;
 /**
  * 方块标签生成.
  * <p>
- * 目前只声明 Forge 的通用方块标签; 标签常量同时供 {@link VTItemTagsProvider} 复制到物品侧.
+ * 声明 Forge 的通用方块标签、原版方块标签, 以及本模组自己的标签;
+ * 其中的标签常量同时供 {@link VTItemTagsProvider} 复制到物品侧.
  */
 public class VTBlockTagsProvider extends BlockTagsProvider {
-	public static final TagKey<Block> FORGE_GLASS = forgeTag("glass");
-	public static final TagKey<Block> FORGE_STONE = forgeTag("stone");
-	public static final TagKey<Block> FORGE_STORAGE_BLOCKS = forgeTag("storage_blocks");
+	public static final TagKey<Block> FORGE_GLASS = blockTag("forge", "glass");
+	public static final TagKey<Block> FORGE_STONE = blockTag("forge", "stone");
+	public static final TagKey<Block> FORGE_STORAGE_BLOCKS = blockTag("forge", "storage_blocks");
+
+	public static final TagKey<Block> MINECRAFT_LEAVES = blockTag("minecraft", "leaves");
+	public static final TagKey<Block> MINECRAFT_LOGS = blockTag("minecraft", "logs");
+	public static final TagKey<Block> MINECRAFT_PLANKS = blockTag("minecraft", "planks");
+	public static final TagKey<Block> MINECRAFT_STONE_BRICKS = blockTag("minecraft", "stone_bricks");
+
+	public static final TagKey<Block> TREE_LOGS = blockTag(VoidThings.MODID, "tree_logs");
 
 	public VTBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, ExistingFileHelper existingFileHelper) {
 		super(output, lookupProvider, VoidThings.MODID, existingFileHelper);
 	}
 
-	private static TagKey<Block> forgeTag(String path) {
-		return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("forge", path));
+	private static TagKey<Block> blockTag(String namespace, String path) {
+		return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(namespace, path));
 	}
 
 	@Override
@@ -39,5 +47,23 @@ public class VTBlockTagsProvider extends BlockTagsProvider {
 				.add(VTBlocks.BEDSTONE.get());
 		tag(FORGE_STORAGE_BLOCKS)
 				.add(VTBlocks.EMPTY_INGOT_BLOCK.get());
+
+		tag(MINECRAFT_LEAVES)
+				.add(VTBlocks.TREE_LEAVES_RED.get())
+				.add(VTBlocks.TREE_LEAVES_PURPLE.get())
+				.add(VTBlocks.TREE_LEAVES_DARK_PURPLE.get());
+		tag(MINECRAFT_LOGS)
+				.add(VTBlocks.TREE_TRUNK.get())
+				.add(VTBlocks.TREE_TRUNK_TOP.get())
+				.add(VTBlocks.TREE_ROOT.get());
+		tag(MINECRAFT_PLANKS)
+				.add(VTBlocks.TREE_PLANKS.get());
+		tag(MINECRAFT_STONE_BRICKS)
+				.add(VTBlocks.BEDSTONE_BRICK.get());
+
+		tag(TREE_LOGS)
+				.add(VTBlocks.TREE_TRUNK.get())
+				.add(VTBlocks.TREE_TRUNK_TOP.get())
+				.add(VTBlocks.TREE_ROOT.get());
 	}
 }
