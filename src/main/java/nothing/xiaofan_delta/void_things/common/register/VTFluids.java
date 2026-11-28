@@ -19,13 +19,14 @@ public final class VTFluids {
 						.density(1000)
 						.viscosity(1000)
 						.canConvertToSource(false)
-						.canDrown(true)
-						.canSwim(true)
+						.canDrown(false)
+						.canSwim(false)
 						.supportsBoating(false))
 				.fluidProperties((properties) -> properties
 						.slopeFindDistance(4)
 						.levelDecreasePerBlock(1)
 						.tickRate(5))
+				.lang("§1§m§oWater§r")
 				.register();
 	}
 

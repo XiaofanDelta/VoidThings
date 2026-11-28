@@ -13,6 +13,8 @@
  - 更新 `docs/MCR-Legacy/`, 标注原工程已删除, 新增 `Textures.md` 记录贴图来源、现存情况与重绘计划
  - 修正语言文本与“静态贴图”的文档口径 (`CONTRIBUTING.md`、`docs/TODO.md`、`docs/Agent.md`、`docs/Main.md`)
  - 修复部分方块因遮挡剔除异常导致相邻面缺失的问题
+ - 修复 `void_things:water` 名称显示与属性
+ - 新增基岩碎片 Tooltip 描述
 
 ## 0.0.2
  - 重命名模组名为 *【无物】*
@@ -43,6 +45,8 @@
  - Updated `docs/MCR-Legacy/` to mark the original project as deleted and added `Textures.md` for texture provenance, current coverage and redraw plans
  - Clarified the wording for language text and "static texture" in `CONTRIBUTING.md`, `docs/TODO.md`, `docs/Agent.md` and `docs/Main.md`
  - Fixed missing adjacent faces on some blocks caused by incorrect occlusion culling
+ - Fixed `void_things:water` name display and properties
+ - Added a tooltip description for the Bedrock Shard
 
 ## 0.0.2
  - Renamed Mod Name to *Void Things*

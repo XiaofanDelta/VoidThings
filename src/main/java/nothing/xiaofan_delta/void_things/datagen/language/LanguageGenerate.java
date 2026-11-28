@@ -4,6 +4,7 @@ import nothing.xiaofan_delta.void_things.VoidThings;
 import nothing.xiaofan_delta.void_things.datagen.language.type.BlockLanguage;
 import nothing.xiaofan_delta.void_things.datagen.language.type.EffectLanguage;
 import nothing.xiaofan_delta.void_things.datagen.language.type.ItemLanguage;
+import nothing.xiaofan_delta.void_things.datagen.language.type.FluidLanguage;
 import nothing.xiaofan_delta.void_things.datagen.language.type.OtherLanguage;
 
 import java.util.Collections;
@@ -20,6 +21,7 @@ public final class LanguageGenerate {
 		ItemLanguage.addLang();
 		BlockLanguage.addLang();
 		EffectLanguage.addLang();
+		FluidLanguage.addLang();
 		OtherLanguage.addLang();
 	}
 
@@ -38,6 +40,24 @@ public final class LanguageGenerate {
 		add("effect", translationKey, english, chinese);
 	}
 
+	public static void addFluid(String translationKey, String english, String chinese) {
+		add("fluid", translationKey, english, chinese);
+		add("fluid_type", translationKey, english, chinese);
+	}
+
+	public static void addFluidWithBucket(String translationKey, String english, String chinese) {
+		addFluidWithBucketSuffix(translationKey, english, chinese, "Bucket", "桶");
+	}
+
+	public static void addFluidWithBucket(String translationKey, String english, String chinese, String bucketEnglish, String bucketChinese) {
+		addFluid(translationKey, english, chinese);
+		add("item", translationKey + "_bucket", bucketEnglish, bucketChinese);
+	}
+
+	public static void addFluidWithBucketSuffix(String translationKey, String english, String chinese, String bucketSuffixEnglish, String bucketSuffixChinese) {
+		addFluidWithBucket(translationKey, english, chinese, english + " " + bucketSuffixEnglish, chinese + bucketSuffixChinese);
+	}
+
 	public static void addRaw(String translationKey, String english, String chinese) {
 		TRANSLATIONS.put(translationKey, new String[]{english, chinese});
 	}
@@ -51,9 +71,12 @@ public final class LanguageGenerate {
 			if (translationKey.startsWith("block.")) {
 				return;
 			}
+			if (translationKey.startsWith("fluid.")) {
+				return;
+			}
 			if (translationKey.startsWith("item.")
 					&& !translationKey.equals("item.void_things.empty_smithing_template")
-					&& !translationKey.equals("item.void_things.water_bucket")
+					&& !translationKey.endsWith("_bucket")
 					&& !translationKey.endsWith(".desc")
 					&& !translationKey.endsWith(".applies_to")
 					&& !translationKey.endsWith(".addition_slot")

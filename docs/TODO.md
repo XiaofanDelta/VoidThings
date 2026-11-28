@@ -51,5 +51,6 @@
 ## 已确认非待办
 
 - Datagen 的语言 provider 与注册链上的 `.lang(...)` 都只是数据生成的输入, 生成的 `en_us.json` / `zh_cn.json` 不属于运行时硬编码 lang.
-- `void_things:water` 不加入 `minecraft:water` 标签: 避免触发原版溺水、游泳、珊瑚等判定, 这是刻意设计.
+- `void_things:water` 不加入 `minecraft:water` 标签, 且 `FluidType` 的 `canDrown` / `canSwim` 均为 `false`: 避免触发原版溺水、游泳、珊瑚等判定, 这是刻意设计.
+- `void_things:water` 的名称由 `fluid.void_things.water` 与 `fluid_type.void_things.water` 两条 lang 直接提供; 水桶名称由 `item.void_things.water_bucket` 单独维护, 不使用 Tooltip 注入.
 - 水使用 `ForgeFlowingFluid` 流动实现; `docs/Main.md` 中的"静态"指贴图纹理不动态, 与流动行为无关, 两者不冲突.

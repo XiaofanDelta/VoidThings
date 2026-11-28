@@ -12,8 +12,10 @@ public final class OtherLanguage {
 	public static void addLang() {
 		LanguageGenerate.addRaw("itemGroup.void_things.void_tab", "Void Things", "无物");
 		LanguageGenerate.addRaw("jei.void_things.left_click", "Left Clicking", "左键点击");
-		LanguageGenerate.addRaw("fluid_type.void_things.water", "Water", "§m§o水§r");
-		LanguageGenerate.addRaw("block.void_things.water", "Void Water", "虚空水");
-		LanguageGenerate.addRaw("item.void_things.water_bucket", "Water Bucket", "水桶");
+		LanguageGenerate.addRaw(
+				"item.void_things.bedrock_shard.desc",
+				"Bedrock is supposed to be unbreakable. So why is it in pieces?",
+				"基岩本来十分坚硬，但为什么会碎成碎片呢？"
+		);
 	}
 }
