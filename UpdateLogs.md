@@ -15,6 +15,7 @@
  - 修复部分方块因遮挡剔除异常导致相邻面缺失的问题
  - 修复 `void_things:water` 名称显示与属性
  - 新增基岩碎片 Tooltip 描述
+ - 修复`锻造模版(空之转换)`的槽位纹理丢失和翻译键问题
 
 ## 0.0.2
  - 重命名模组名为 *【无物】*
@@ -47,6 +48,7 @@
  - Fixed missing adjacent faces on some blocks caused by incorrect occlusion culling
  - Fixed `void_things:water` name display and properties
  - Added a tooltip description for the Bedrock Shard
+ - Fixed translation keys and slot icons for the `Smithing Template(Empty Conversion)`
 
 ## 0.0.2
  - Renamed Mod Name to *Void Things*

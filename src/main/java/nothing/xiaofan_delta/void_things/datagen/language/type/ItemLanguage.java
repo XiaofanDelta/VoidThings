@@ -20,9 +20,9 @@ public final class ItemLanguage {
 		LanguageGenerate.addItem("man_music_disc", "Music Disc", "音乐唱片");
 		LanguageGenerate.addItem("man_music_disc.desc", "Toby Fox, §k??????§r - §k???§r", "托比福克斯, §k???§r - §k??§r");
 		LanguageGenerate.addItem("empty_smithing_template", "Empty Conversion", "空之转换");
-		LanguageGenerate.addItem("empty_smithing_template.applies_to", "Something", "某物");
-		LanguageGenerate.addItem("empty_smithing_template.addition_slot", "Add something", "放入某物");
-		LanguageGenerate.addItem("empty_smithing_template.ingredients", "Empty Shard", "空之碎片");
-		LanguageGenerate.addItem("empty_smithing_template.base_slot", "Add empty shard", "放入空之碎片");
+		LanguageGenerate.addItem("empty_smithing_template.ingredients", "Something", "某物");
+		LanguageGenerate.addItem("empty_smithing_template.base_slot", "Add something", "放入某物");
+		LanguageGenerate.addItem("empty_smithing_template.applies_to", "Empty Things", "空之物");
+		LanguageGenerate.addItem("empty_smithing_template.addition_slot", "Add empty things", "放入空之物");
 	}
 }

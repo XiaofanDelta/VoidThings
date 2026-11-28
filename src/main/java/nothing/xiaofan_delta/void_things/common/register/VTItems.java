@@ -7,6 +7,8 @@ import nothing.xiaofan_delta.void_things.VoidThings;
 import nothing.xiaofan_delta.void_things.common.item.VoidEggItem;
 import nothing.xiaofan_delta.void_things.utils.register.item.VTSmithingTemplateHelper;
 
+import java.util.List;
+
 public final class VTItems {
 	public static final ItemEntry<Item> EMPTY_INGOT;
 	public static final ItemEntry<Item> EMPTY_NUGGET;
@@ -63,8 +65,11 @@ public final class VTItems {
 		EMPTY_SMITHING_TEMPLATE = VoidThings.REGISTRATE.item("empty_smithing_template",
 						(properties) -> VTSmithingTemplateHelper.INSTANCE.createSimple(
 								"empty",
-								VoidThings.loadResource("item/material/empty_shard"),
-								VoidThings.loadResource("item/material/empty_ingot")
+								List.of(VoidThings.loadResource("item/material/empty/ingot")),
+								List.of(
+										VoidThings.loadResource("item/material/empty/shard"),
+										VoidThings.loadResource("item/material/empty/plate")
+								)
 						))
 				.tab(VTCreativeTabs.getTabKey())
 				.register();

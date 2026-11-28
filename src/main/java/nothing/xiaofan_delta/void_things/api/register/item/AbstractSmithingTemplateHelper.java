@@ -3,9 +3,11 @@ package nothing.xiaofan_delta.void_things.api.register.item;
 import net.minecraft.Util;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SmithingTemplateItem;
 
 import java.util.List;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * 可复用的锻造模板创建基类.
@@ -51,7 +53,19 @@ public abstract class AbstractSmithingTemplateHelper {
 	 * @param additionSlotIcon Addition 槽位图标
 	 * @return 新的 SmithingTemplateItem
 	 */
-	public SmithingTemplateItem createSimple(String templateId, ResourceLocation baseSlotIcon, ResourceLocation additionSlotIcon) {
+	public SmithingTemplateItem createSimple(String templateId, @NotNull ResourceLocation baseSlotIcon, @NotNull ResourceLocation additionSlotIcon) {
+		return createSimple(templateId, List.of(baseSlotIcon), List.of(additionSlotIcon));
+	}
+
+	/**
+	 * 最简创建, 自动生成翻译键, 支持多图标.
+	 *
+	 * @param templateId 模板 ID
+	 * @param baseSlotIcons Base 槽位图标
+	 * @param additionSlotIcons Addition 槽位图标
+	 * @return 新的 SmithingTemplateItem
+	 */
+	public SmithingTemplateItem createSimple(String templateId, @NotNull List<ResourceLocation> baseSlotIcons, @NotNull List<ResourceLocation> additionSlotIcons) {
 		String itemId = templateId + "_smithing_template";
 
 		// 生成翻译键
@@ -61,17 +75,14 @@ public abstract class AbstractSmithingTemplateHelper {
 		Component baseSlotDesc = Component.translatable(makeDescription(itemId + ".base_slot"));
 		Component additionSlotDesc = Component.translatable(makeDescription(itemId + ".addition_slot"));
 
-		List<ResourceLocation> baseIcons = List.of(baseSlotIcon);
-		List<ResourceLocation> additionIcons = List.of(additionSlotIcon);
-
 		return new SmithingTemplateItem(
 				appliesTo,
 				ingredients,
 				title,
 				baseSlotDesc,
 				additionSlotDesc,
-				baseIcons,
-				additionIcons
+				baseSlotIcons,
+				additionSlotIcons
 		);
 	}
 
