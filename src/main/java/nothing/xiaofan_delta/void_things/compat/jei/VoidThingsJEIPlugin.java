@@ -17,7 +17,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import nothing.xiaofan_delta.void_things.VoidThings;
 import nothing.xiaofan_delta.void_things.common.register.VTBlocks;
 import nothing.xiaofan_delta.void_things.common.register.VTItems;
-import nothing.xiaofan_delta.void_things.compat.jei.category.LeftClick;
+import nothing.xiaofan_delta.void_things.compat.jei.category.WorldInteraction;
 import nothing.xiaofan_delta.void_things.config.CommonConfig;
 import nothing.xiaofan_delta.void_things.common.recipe.left_click.LeftClickRecipe;
 import org.jetbrains.annotations.NotNull;
@@ -38,7 +38,7 @@ public class VoidThingsJEIPlugin implements IModPlugin {
 	@Override
 	public void registerCategories(IRecipeCategoryRegistration registration) {
 		IGuiHelper guiHelper = registration.getJeiHelpers().getGuiHelper();
-		registration.addRecipeCategories(new LeftClick(guiHelper));
+		registration.addRecipeCategories(new WorldInteraction(guiHelper));
 	}
 
 	@Override
@@ -76,6 +76,7 @@ public class VoidThingsJEIPlugin implements IModPlugin {
 			);
 			LeftClickRecipe recipe = new LeftClickRecipe(
 					recipeId,
+					LeftClickRecipe.LEFT_CLICK,
 					new ItemStack(toolItem),
 					inputBlock,
 					outputBlock,
@@ -85,7 +86,7 @@ public class VoidThingsJEIPlugin implements IModPlugin {
 		}
 
 		// 注册配方
-		registration.addRecipes(LeftClick.RECIPE_TYPE, leftClickRecipes);
+		registration.addRecipes(WorldInteraction.RECIPE_TYPE, leftClickRecipes);
 	}
 
 	@Override
@@ -93,11 +94,11 @@ public class VoidThingsJEIPlugin implements IModPlugin {
 		// 添加催化剂
 		registration.addRecipeCatalyst(
 				new ItemStack(VTBlocks.VOID_BEDROCK.get()),
-				LeftClick.RECIPE_TYPE
+				WorldInteraction.RECIPE_TYPE
 		);
 		registration.addRecipeCatalyst(
 				new ItemStack(Items.NETHERITE_PICKAXE),
-				LeftClick.RECIPE_TYPE
+				WorldInteraction.RECIPE_TYPE
 		);
 	}
 }

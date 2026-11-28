@@ -11,15 +11,20 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
 public class LeftClickRecipe implements Recipe<Container> {
+	public static final String LEFT_CLICK = "left_click";
+	public static final String RIGHT_CLICK = "right_click";
+
 	private final ResourceLocation recipeId;
+	private final String trigger;        // 点击方式
 	private final ItemStack tool;        // 工具
 	private final ItemStack inputBlock;  // 输入方块
 	private final ItemStack outputBlock; // 输出方块
 	private final ItemStack resultItem;  // 掉落物
 
-	public LeftClickRecipe(ResourceLocation recipeId, ItemStack tool, ItemStack inputBlock,
+	public LeftClickRecipe(ResourceLocation recipeId, String trigger, ItemStack tool, ItemStack inputBlock,
 	                       ItemStack outputBlock, ItemStack resultItem) {
 		this.recipeId = recipeId;
+		this.trigger = trigger;
 		this.tool = tool;
 		this.inputBlock = inputBlock;
 		this.outputBlock = outputBlock;
@@ -27,6 +32,7 @@ public class LeftClickRecipe implements Recipe<Container> {
 	}
 
 	// Getters
+	public String getTrigger() { return trigger; }
 	public ItemStack getTool() { return tool; }
 	public ItemStack getInputBlock() { return inputBlock; }
 	public ItemStack getOutputBlock() { return outputBlock; }

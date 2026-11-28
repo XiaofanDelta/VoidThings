@@ -18,15 +18,17 @@ public class LeftClickRecipeSerializer implements RecipeSerializer<LeftClickReci
 
 	@Override
 	public LeftClickRecipe fromNetwork(@NotNull ResourceLocation recipeId, FriendlyByteBuf buffer) {
+		String trigger = buffer.readUtf();
 		ItemStack tool = buffer.readItem();
 		ItemStack inputBlock = buffer.readItem();
 		ItemStack outputBlock = buffer.readItem();
 		ItemStack resultItem = buffer.readItem();
-		return new LeftClickRecipe(recipeId, tool, inputBlock, outputBlock, resultItem);
+		return new LeftClickRecipe(recipeId, trigger, tool, inputBlock, outputBlock, resultItem);
 	}
 
 	@Override
 	public void toNetwork(FriendlyByteBuf buffer, LeftClickRecipe recipe) {
+		buffer.writeUtf(recipe.getTrigger());
 		buffer.writeItemStack(recipe.getTool(), false);
 		buffer.writeItemStack(recipe.getInputBlock(), false);
 		buffer.writeItemStack(recipe.getOutputBlock(), false);
