@@ -2,10 +2,10 @@
 
 本目录归档旧 MCreator 工程 `more_item` (Xiaofan's More Item 4.6) 中仍然有价值的内容, 供 `void_things` 后续移植时查表与取用.
 
-- 数值、主题、配方、标签、进度、GUI 与文本 → [Setting.md](./Setting.md)
-- 可复用的 Java 实现 (原样归档) → [scripts/](./scripts/)
-- 脚本逐文件说明与移植清单 → [scripts/README.md](./scripts/README.md)
-- 现存贴图、来源与重绘计划 → [Textures.md](./Textures.md)
+- 数值、主题、配方、标签、进度、GUI 与文本 -> [Setting.md](./Setting.md)
+- 可复用的 Java 实现 (原样归档) -> [scripts/](./scripts)
+- 脚本逐文件说明与移植清单 -> [scripts/README.md](./scripts/README.md)
+- 现存贴图、来源与重绘计划 -> [Textures.md](./Textures.md)
 
 > 资料状态: 旧 MCreator 工程已删除, 本目录与仓库内的贴图是仅存资料.
 > 文中出现的 `C:\Users\fzh\MCreatorWorkspaces\more_item` 及旧工程内部路径仅作历史记录, 均已不存在.
@@ -62,7 +62,7 @@ docs/MCR-Legacy/
 1. 在 [Setting.md](./Setting.md) 找到对应数值、配方、标签与文本.
 2. 从 `scripts/` 取实现, 先读 [scripts/README.md](./scripts/README.md) 的"必须改动"清单.
 3. 按 [CONTRIBUTING.md](../../CONTRIBUTING.md) 改写: 注册走 Registrate, 资源路径走 `VoidThings.loadResource`, 语言文本走 Datagen, 统计信息写 Javadoc.
-4. 运行 `gradlew build` 与 `gradlew runData` 验证, 检查 `src/generated/resources/assets/void_things/lang/`.
+4. 运行 `gradle 任务` 验证, 检查 `src/generated/resources/assets/void_things/lang/`.
 5. 更新 [docs/TODO.md](../TODO.md) 与 [UpdateLogs.md](../../UpdateLogs.md) (中英双语).
 
 ## 随原工程删除的内容
@@ -94,7 +94,7 @@ docs/MCR-Legacy/
 | 旧工程内容                                                     |                                                   注册现状                                                    | 贴图现状                                                                |
 | :------------------------------------------------------------- | :-----------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------- |
 | `empty_ingot` / `empty_nugget` / `empty_stick` / `empty_plate` | 已注册, 见 [VTItems.java](../../src/main/java/nothing/xiaofan_delta/void_things/common/register/VTItems.java) | `item/material/empty/*` 已就位                                          |
-| 8 种空XX材料                                                   |                                         未注册, 收敛为 `empty_shard`                                          | `item/material/empty/*` 已就位                                          |
+| 8 种空材料                                                     |                                         未注册, 收敛为 `empty_shard`                                          | `item/material/empty/*` 已就位                                          |
 | `empty_ingot_block`                                            |                                        已注册 (普通方块, 未做玻璃质感)                                        | `block/material/empty_ingot_blcok/*` 已就位                             |
 | `empty_ore` / `empty_ore_block`                                |                                             **已放弃, 不再移植**                                              | 旧贴图不恢复; `block/ore/void_bedrock/empty_ore.png` 不是空矿贴图, 保留 |
 | `black_ingot` / `white_ingot` / 黑白锭块                       |                                                    未注册                                                     | `item/material/black\|white/*`、锭块贴图 (重绘) 已就位                  |
