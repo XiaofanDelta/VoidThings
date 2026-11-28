@@ -15,7 +15,7 @@
 - Minecraft 1.20.1 / Forge 47.4.10 / Java 17.
 - mod id: `void_things`; 包名: `nothing.xiaofan_delta.void_things`.
 - 注册统一使用 `Registrate` + `Nebula Libs`, 禁止 `DeferredRegister`.
-- 面向玩家的语言文本必须走 Datagen, 禁止在 Java 中硬编码; 现有待修复项见 [docs/TODO.md](./TODO.md).
+- 面向玩家的语言文本走 Datagen, 禁止在 Java 中硬编码; 现有待修复项见 [docs/TODO.md](./TODO.md).
 - 版本号唯一来源是 [gradle.properties](../gradle.properties) 的 `mod_version`.
 
 ## 开始工作前

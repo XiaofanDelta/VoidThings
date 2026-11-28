@@ -3,8 +3,13 @@
 本目录存放从旧 MCreator 工程 `more_item` 原样复制的 Java 实现. 它们**不是生产代码**, 不参与 Gradle 构建, 也不能直接编译 (缺少 MCR 的注册类与包结构).
 
 - 每个文件与旧工程一致, 保留原始包名 `net.mcreator.moreitem.*`.
+- 原工程已删除, 本目录是这些脚本的唯一副本; 试验改进版时建议另存新文件, 不要直接覆盖归档原件.
 - 归档目的: 保留可直接复用的实现思路, 移植时按 [CONTRIBUTING.md](../../../CONTRIBUTING.md) 改写.
-- 数值与设定的来源见 [Setting.md](../Setting.md); 归档总体说明见 [README.md](../README.md).
+- 数值与设定的来源见 [Setting.md](../Setting.md); 贴图现状见 [Textures.md](../Textures.md); 归档总体说明见 [README.md](../README.md).
+
+> 合成方式变更: 正式版计划改用非原版工作台的合成方式. 因此与合成剩余物相关的实现
+> (`EmptyOreItem` / `EmptyHammerItem` / `EmptyWrenchItem` / `EmptyHammerHeadItem`) 只作历史参考;
+> 空矿、单只空靴、空锤头已决定不再复用.
 
 ## 通用改写清单
 
@@ -28,10 +33,10 @@
 
 | 文件 | 职责 | 移植要点 |
 |---|---|---|
-| `EmptyOreItem.java` | 空矿: 堆叠 4, 耐久 64, 合成时返回"磨损 1 点的自身", 耗尽消失 | 1.20.1 只有 `getCraftingRemainingItem` 会被调用, 机制可行但与堆叠/配方书配合脆弱. 建议移植前决定是否保留 |
-| `EmptyHammerItem.java` | 空锤: 合成后返回自身 | 依赖 `hasCraftingRemainingItem`; 可继承 `Item` 直接实现 |
+| `EmptyOreItem.java` | 空矿: 堆叠 4, 耐久 64, 合成时返回"磨损 1 点的自身", 耗尽消失 | **空矿设定已放弃**, 仅留作"耐久当消耗品"的机制参考 |
+| `EmptyHammerItem.java` | 空锤: 合成后返回自身 | 依赖 `hasCraftingRemainingItem`; 若合成不走原版工作台则不再必要 |
 | `EmptyWrenchItem.java` | 空扳手: 合成后返回自身 | 同上, 与空锤实现完全一致, 可共用一个基类 |
-| `EmptyHammerHeadItem.java` | 空锤头: 合成后返回空锭 | 返回 `VTItems.EMPTY_INGOT.get()` |
+| `EmptyHammerHeadItem.java` | 空锤头: 合成后返回空锭 | **不再复用**, 纯合成用料, 新合成方式不需要独立物品 |
 | `EmptyShieldItem.java` | 空盾: 自定义修复材料 | 还需在客户端注册 `blocking` 物品属性, 否则举盾无动画 |
 | `ObsidianBreakerItem.java` | 黑曜石破坏者: 只对黑曜石/哭泣的黑曜石/重生锚高速挖掘 | 旧实现没有 `Tier`, 因此挖黑曜石**不掉落**; 应改用 `TieredItem` 或自定义 `isCorrectToolForDrops` |
 | `EmptyArmorItem.java` | 空护甲: 匿名 `ArmorMaterial` + 四个内部类 + 材质贴图 | 1.20.1 的 `ArmorMaterial` 接口方法保持兼容; 注意 `getName()` 与材质路径; 数值需重平衡 |
@@ -46,7 +51,7 @@
 | 文件 | 职责 | 移植要点 |
 |---|---|---|
 | `EmptyIngotBlockBlock.java` | 空锭方块: 玻璃质感、可含水、无碰撞遮挡、活塞可破坏 | 移植时改用 loot table 控制"掉 9 锭"; `getVisualShape` 返回空 + `skipRendering` 才是玻璃质感的关键 |
-| `EmptyOreBlockBlock.java` | 空矿方块: 同上, 掉落空矿 | 世界生成需在 Datagen 中单独写 configured/placed feature |
+| `EmptyOreBlockBlock.java` | 空矿方块: 同上, 掉落空矿 | **空矿已放弃**; 玻璃质感部分可参考 `EmptyIngotBlockBlock` |
 | `WhiteBlockBlock.java` | 白块: 自发光、亮度 2、信标白色、方块速度 ×2、推动只被推 | 注意 `org.checkerframework.checker.units.qual.s` 是 MCR 为 `lightLevel` lambda 生成的辅助 import, 可直接删除 |
 | `AdvancedFuserBlock.java` | 高级融合器: 朝向方块 + 右键打开 GUI + 破坏掉落内容 | 旧实现 `use` 里重复调用 `super.use`; 移植建议用 Registrate 的 `.menu(...)` 与 `BlockEntity` 菜单, 不要照抄 `NetworkHooks.openScreen` |
 | `AdvancedFuserBlockEntity.java` | 6 格容器 + `SidedInvWrapper` 物品处理 | 可参考 Nebula Libs 的 `BasicBlockEntity`; 自动化不检查黑白锭限制这一点需要修正 |
