@@ -4,8 +4,8 @@ import com.tterrag.registrate.util.entry.ItemEntry;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SmithingTemplateItem;
 import nothing.xiaofan_delta.void_things.VoidThings;
-import nothing.xiaofan_delta.void_things.api.register.item.VTSmithingTemplateHelper;
 import nothing.xiaofan_delta.void_things.common.item.VoidEggItem;
+import nothing.xiaofan_delta.void_things.utils.register.item.VTSmithingTemplateHelper;
 
 public final class VTItems {
 	public static final ItemEntry<Item> EMPTY_INGOT;
@@ -61,7 +61,7 @@ public final class VTItems {
 				.register();
 
 		EMPTY_SMITHING_TEMPLATE = VoidThings.REGISTRATE.item("empty_smithing_template",
-						(properties) -> VTSmithingTemplateHelper.createSimple(
+						(properties) -> VTSmithingTemplateHelper.INSTANCE.createSimple(
 								"empty",
 								VoidThings.loadResource("item/material/empty_shard"),
 								VoidThings.loadResource("item/material/empty_ingot")

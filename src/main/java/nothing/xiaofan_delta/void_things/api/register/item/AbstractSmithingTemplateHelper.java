@@ -5,16 +5,30 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.SmithingTemplateItem;
 
-import nothing.xiaofan_delta.void_things.VoidThings;
-
 import java.util.List;
 
 /**
- * 简化锻造模板创建工具.
+ * 可复用的锻造模板创建基类.
  * <p>
- * 参数顺序: appliesTo, ingredients, title, baseSlot, additionSlot, baseIcons, additionIcons.
+ * 命名空间由构造时传入的 mod id 决定, 不依赖任何具体模组常量, 可直接复制到其他工程使用.
+ * <p>
+ * 子类只需在构造器中传入自己的 mod id:
+ * <pre>{@code
+ * public final class MySmithingTemplateHelper extends AbstractSmithingTemplateHelper {
+ *     public static final MySmithingTemplateHelper INSTANCE = new MySmithingTemplateHelper();
+ *
+ *     private MySmithingTemplateHelper() {
+ *         super(MyMod.MODID);
+ *     }
+ * }
+ * }</pre>
  */
-public class VTSmithingTemplateHelper {
+public abstract class AbstractSmithingTemplateHelper {
+	private final String modId;
+
+	protected AbstractSmithingTemplateHelper(String modId) {
+		this.modId = modId;
+	}
 
 	/**
 	 * 生成翻译键.
@@ -22,10 +36,10 @@ public class VTSmithingTemplateHelper {
 	 * @param description 描述后缀
 	 * @return 翻译键
 	 */
-	private static String makeDescription(String description) {
+	private String makeDescription(String description) {
 		return Util.makeDescriptionId(
 				"item",
-				ResourceLocation.fromNamespaceAndPath(VoidThings.MODID, description)
+				ResourceLocation.fromNamespaceAndPath(modId, description)
 		);
 	}
 
@@ -37,7 +51,7 @@ public class VTSmithingTemplateHelper {
 	 * @param additionSlotIcon Addition 槽位图标
 	 * @return 新的 SmithingTemplateItem
 	 */
-	public static SmithingTemplateItem createSimple(String templateId, ResourceLocation baseSlotIcon, ResourceLocation additionSlotIcon) {
+	public SmithingTemplateItem createSimple(String templateId, ResourceLocation baseSlotIcon, ResourceLocation additionSlotIcon) {
 		String itemId = templateId + "_smithing_template";
 
 		// 生成翻译键
@@ -73,7 +87,7 @@ public class VTSmithingTemplateHelper {
 	 * @param additionSlotIcon Addition 槽图标
 	 * @return 新的 SmithingTemplateItem
 	 */
-	public static SmithingTemplateItem createCustom(
+	public SmithingTemplateItem createCustom(
 			Component appliesTo,
 			Component ingredients,
 			Component title,
@@ -99,8 +113,8 @@ public class VTSmithingTemplateHelper {
 	 * @param templateId 模板 ID
 	 * @return 翻译键
 	 */
-	public static String getTitleKey(String templateId) {
-		return Util.makeDescriptionId("upgrade", ResourceLocation.fromNamespaceAndPath(VoidThings.MODID, templateId));
+	public String getTitleKey(String templateId) {
+		return Util.makeDescriptionId("upgrade", ResourceLocation.fromNamespaceAndPath(modId, templateId));
 	}
 
 	/**
@@ -109,7 +123,7 @@ public class VTSmithingTemplateHelper {
 	 * @param suffix 后缀
 	 * @return 翻译键
 	 */
-	public static String getCommonKey(String suffix) {
-		return Util.makeDescriptionId("item", ResourceLocation.fromNamespaceAndPath(VoidThings.MODID, "smithing_template." + suffix));
+	public String getCommonKey(String suffix) {
+		return Util.makeDescriptionId("item", ResourceLocation.fromNamespaceAndPath(modId, "smithing_template." + suffix));
 	}
 }
