@@ -1,5 +1,4 @@
 {
-	"format_version": "1.9.0",
 	"texture_size": [64, 64],
 	"textures": {
 		"controller": "void_things:block/deco/controller",

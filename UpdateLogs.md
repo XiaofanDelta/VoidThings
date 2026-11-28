@@ -11,6 +11,7 @@
  - 新增 `docs/Agent.md`, 说明新对话的阅读顺序与 `.dsh-tools` 用途
  - 新增 `docs/MCR-Legacy/`, 归档旧 MCreator 工程 `more_item` 的设定、可复用脚本与移植说明
  - 更新 `docs/MCR-Legacy/`, 标注原工程已删除, 新增 `Textures.md` 记录贴图来源、现存情况与重绘计划
+ - 修复部分方块因遮挡剔除异常导致相邻面缺失的问题
 
 ## 0.0.2
  - 重命名模组名为 *【无物】*
@@ -39,6 +40,7 @@
  - Added `docs/Agent.md` for the reading order and `.dsh-tools` usage
  - Added `docs/MCR-Legacy/` archiving the legacy MCreator project `more_item` with its settings, reusable scripts and porting notes
  - Updated `docs/MCR-Legacy/` to mark the original project as deleted and added `Textures.md` for texture provenance, current coverage and redraw plans
+ - Fixed missing adjacent faces on some blocks caused by incorrect occlusion culling
 
 ## 0.0.2
  - Renamed Mod Name to *Void Things*

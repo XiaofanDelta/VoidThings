@@ -33,7 +33,9 @@ public final class VTBlocks {
 				.properties((properties) -> properties
 						.mapColor(MapColor.COLOR_LIGHT_GRAY)
 						.strength(5.0F, 6.0F)
-						.requiresCorrectToolForDrops())
+						.requiresCorrectToolForDrops()
+						.noOcclusion()
+				)
 				.blockstate((context, provider) -> provider.simpleBlock(context.get(),
 						provider.models().getExistingFile(VoidThings.loadResource("block/empty_ingot_block"))))
 				.item()
