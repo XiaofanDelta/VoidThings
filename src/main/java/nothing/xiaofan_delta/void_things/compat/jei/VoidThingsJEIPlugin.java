@@ -20,6 +20,7 @@ import nothing.xiaofan_delta.void_things.common.register.VTItems;
 import nothing.xiaofan_delta.void_things.compat.jei.category.LeftClick;
 import nothing.xiaofan_delta.void_things.config.CommonConfig;
 import nothing.xiaofan_delta.void_things.common.recipe.left_click.LeftClickRecipe;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,7 +31,7 @@ public class VoidThingsJEIPlugin implements IModPlugin {
 	public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(VoidThings.MODID, "jei_plugin");
 
 	@Override
-	public ResourceLocation getPluginUid() {
+	public @NotNull ResourceLocation getPluginUid() {
 		return ID;
 	}
 
