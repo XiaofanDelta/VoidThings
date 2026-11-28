@@ -1,7 +1,6 @@
 package nothing.xiaofan_delta.void_things;
 
 import com.mojang.logging.LogUtils;
-import dev.celestiacraft.libs.register.NebulaRegistrate;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
@@ -14,6 +13,10 @@ import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+
+import dev.celestiacraft.libs.register.NebulaRegistrate;
+import org.slf4j.Logger;
+
 import nothing.xiaofan_delta.void_things.common.register.VTBlocks;
 import nothing.xiaofan_delta.void_things.common.register.VTCreativeTabs;
 import nothing.xiaofan_delta.void_things.common.register.VTEffects;
@@ -22,15 +25,13 @@ import nothing.xiaofan_delta.void_things.common.register.VTItems;
 import nothing.xiaofan_delta.void_things.common.register.VTMusicDisc;
 import nothing.xiaofan_delta.void_things.config.CommonConfig;
 import nothing.xiaofan_delta.void_things.datagen.language.LanguageGenerate;
-import nothing.xiaofan_delta.void_things.lib.VoidRegistrate;
-import org.slf4j.Logger;
 
 @Mod(VoidThings.MODID)
 public class VoidThings {
 	public static final String MODID = "void_things";
 	public static final String NAME = "Void Things";
 	public static final Logger LOGGER = LogUtils.getLogger();
-	public static final NebulaRegistrate REGISTRATE = VoidRegistrate.REGISTRATE;
+	public static final NebulaRegistrate REGISTRATE = NebulaRegistrate.create(MODID);
 
 	// 获取模组资源路径
 	public static ResourceLocation loadResource(String path) {
@@ -51,7 +52,7 @@ public class VoidThings {
 		IEventBus modEventBus = context.getModEventBus();
 
 		// Registrate 入口
-		VoidRegistrate.register(modEventBus);
+		REGISTRATE.registerEventListeners(modEventBus);
 
 		// 注册模块
 		VTCreativeTabs.register();
