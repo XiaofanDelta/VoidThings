@@ -1,0 +1,20 @@
+{
+	"type": "void_things:world_interaction",
+	"trigger": "right_click",
+	"tool": {
+		"tag": "examplepack:example_tools"
+	},
+	"target": "minecraft:iron_block",
+	"output_block": "void_things:black_block",
+	"output_item": {
+		"item": "void_things:empty_shard",
+		"count": 1
+	},
+	"tool_damage": 1,
+	"sound": "minecraft:block.anvil.use",
+	"particles": {
+		"type": "minecraft:crit",
+		"count": 12,
+		"spread": 0.3
+	}
+}

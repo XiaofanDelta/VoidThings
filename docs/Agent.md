@@ -9,6 +9,7 @@
 3. [docs/TODO.md](./TODO.md): 开发待办与已知问题. 开始新任务前先确认是否已有相关条目.
 4. [UpdateLogs.md](../UpdateLogs.md): 版本历史. 每次功能或文档改动后按规范追加中英双语记录.
 5. [README.md](../README.md)、[build.gradle](../build.gradle)、[gradle.properties](../gradle.properties): 构建环境、依赖与版本号来源.
+6. [docs/modpack-guide/README.md](./modpack-guide/README.md): 整合包 / 数据包定制指引. 涉及世界交互配方、tag 或兼容性任务时优先阅读.
 
 ## 项目速览
 

@@ -20,6 +20,7 @@
 - 新增 `#void_things:world_interaction_jei_catalyst` 催化剂标签, JEI 催化剂改为读取该标签
 - 移除 `usableItems` 配置项, 工具白名单只由标签控制
 - JEI 世界交互类别改为读取真实配方, 支持左键 / 右键触发与标签工具轮播
+- 新增整合包作者指南 `docs/modpack-guide/README.md` 与示例数据包 `docs/modpack-guide/ExampleDatapack`
 
 ## 0.0.2
  - 重命名模组名为 *【无物】*
@@ -58,6 +59,8 @@
 - Added the `#void_things:world_interaction_jei_catalyst` catalyst tag; JEI catalysts now read from it
 - Removed the `usableItems` config option; the tool whitelist is controlled only by tags
 - The JEI world interaction category now reads real recipes, supporting left/right click and cycling tag tools
+- Added a modpack author guide at `docs/modpack-guide/README.md` and an example datapack at
+  `docs/modpack-guide/ExampleDatapack`
 
 ## 0.0.2
  - Renamed Mod Name to *Void Things*
