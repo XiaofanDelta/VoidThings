@@ -1,6 +1,5 @@
 package nothing.xiaofan_delta.void_things.compat.jei.category;
 
-import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
@@ -13,18 +12,21 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 
 import nothing.xiaofan_delta.void_things.VoidThings;
-import nothing.xiaofan_delta.void_things.common.register.VTItems;
-import nothing.xiaofan_delta.void_things.common.recipe.left_click.LeftClickRecipe;
+import nothing.xiaofan_delta.void_things.common.recipe.world_interaction.WorldInteractionRecipe;
+import nothing.xiaofan_delta.void_things.common.recipe.world_interaction.WorldInteractionTrigger;
 import org.jetbrains.annotations.NotNull;
 
-public class WorldInteraction implements IRecipeCategory<LeftClickRecipe> {
-	public static final RecipeType<LeftClickRecipe> RECIPE_TYPE =
-			RecipeType.create(VoidThings.MODID, "world_interaction", LeftClickRecipe.class);
+import java.util.Arrays;
+
+public class WorldInteraction implements IRecipeCategory<WorldInteractionRecipe> {
+	public static final RecipeType<WorldInteractionRecipe> RECIPE_TYPE =
+			RecipeType.create(VoidThings.MODID, "world_interaction", WorldInteractionRecipe.class);
 
 	private static final ResourceLocation GUI_TEXTURE =
-			VoidThings.loadGui("block_left_click");
+			VoidThings.loadGui("world_interaction");
 
 	// 背景尺寸
 	private static final int GUI_U = 1;
@@ -55,6 +57,7 @@ public class WorldInteraction implements IRecipeCategory<LeftClickRecipe> {
 
 	public WorldInteraction(IGuiHelper guiHelper) {
 		// 背景纹理, UV 从 (1, 1) 开始
+		// createDrawable 默认将图片看做 256 * 256 绘制
 		this.background = guiHelper.createDrawable(GUI_TEXTURE, GUI_U, GUI_V, GUI_WIDTH, GUI_HEIGHT);
 
 		// 点击图标, 按配方的 trigger 绘制
@@ -63,15 +66,18 @@ public class WorldInteraction implements IRecipeCategory<LeftClickRecipe> {
 		this.rightClickIcon = guiHelper.createDrawable(GUI_TEXTURE,
 				RIGHT_ICON_U, RIGHT_ICON_V, RIGHT_ICON_WIDTH, RIGHT_ICON_HEIGHT);
 
-		// 图标: 无之碎片
-		this.icon = guiHelper.createDrawableIngredient(VanillaTypes.ITEM_STACK,
-				new ItemStack(VTItems.EMPTY_SHARD.get()));
+		// 图标
+		// 如果图片是 16 * 16
+		this.icon = guiHelper
+				.drawableBuilder(VoidThings.loadGui("world_interaction_icon"), 0, 0, 16, 16)
+				.setTextureSize(16, 16)
+				.build();
 
-		this.title = Component.translatable("jei.void_things.left_click");
+		this.title = Component.translatable("jei.void_things.world_interaction");
 	}
 
 	@Override
-	public @NotNull RecipeType<LeftClickRecipe> getRecipeType() {
+	public @NotNull RecipeType<WorldInteractionRecipe> getRecipeType() {
 		return RECIPE_TYPE;
 	}
 
@@ -80,10 +86,14 @@ public class WorldInteraction implements IRecipeCategory<LeftClickRecipe> {
 		return title;
 	}
 
-	@SuppressWarnings({"removal"})
 	@Override
-	public IDrawable getBackground() {
-		return background;
+	public int getWidth() {
+		return GUI_WIDTH;
+	}
+
+	@Override
+	public int getHeight() {
+		return GUI_HEIGHT;
 	}
 
 	@Override
@@ -92,29 +102,40 @@ public class WorldInteraction implements IRecipeCategory<LeftClickRecipe> {
 	}
 
 	@Override
-	public void setRecipe(IRecipeLayoutBuilder builder, LeftClickRecipe recipe, @NotNull IFocusGroup focuses) {
-		// 工具槽
-		builder.addSlot(RecipeIngredientRole.CATALYST, 47, 11)
-				.addItemStack(recipe.getTool());
+	public void setRecipe(@NotNull IRecipeLayoutBuilder builder, WorldInteractionRecipe recipe, @NotNull IFocusGroup focuses) {
+		// 工具槽, 标签里可能有多件工具, JEI 会轮播
+		ItemStack[] tools = recipe.getTool().getItems();
+		if (tools.length > 0) {
+			builder.addSlot(RecipeIngredientRole.CATALYST, 47, 11)
+					.addItemStacks(Arrays.asList(tools));
+		}
 
 		// 方块输入槽
 		builder.addSlot(RecipeIngredientRole.INPUT, 15, 45)
-				.addItemStack(recipe.getInputBlock());
+				.addItemStack(new ItemStack(recipe.getTarget()));
 
 		// 方块输出槽
-		builder.addSlot(RecipeIngredientRole.OUTPUT, 97, 45)
-				.addItemStack(recipe.getOutputBlock());
+		Block outputBlock = recipe.getOutputBlock();
+		if (outputBlock != null) {
+			builder.addSlot(RecipeIngredientRole.OUTPUT, 97, 45)
+					.addItemStack(new ItemStack(outputBlock));
+		}
 
 		// 物品输出槽
-		builder.addSlot(RecipeIngredientRole.OUTPUT, 56, 74)
-				.addItemStack(recipe.getResultItem());
+		if (!recipe.getOutputItem().isEmpty()) {
+			builder.addSlot(RecipeIngredientRole.OUTPUT, 56, 74)
+					.addItemStack(recipe.getOutputItem());
+		}
 	}
 
 	@Override
-	public void draw(@NotNull LeftClickRecipe recipe, @NotNull IRecipeSlotsView slotsView, @NotNull GuiGraphics graphics,
+	public void draw(@NotNull WorldInteractionRecipe recipe, @NotNull IRecipeSlotsView slotsView, @NotNull GuiGraphics graphics,
 	                 double mouseX, double mouseY) {
+		// 背景
+		background.draw(graphics);
+
 		// 用右上角的图标覆盖背景内置图标, 右键配方只换这一个图标
-		if (LeftClickRecipe.RIGHT_CLICK.equals(recipe.getTrigger())) {
+		if (recipe.getTrigger() == WorldInteractionTrigger.RIGHT_CLICK) {
 			rightClickIcon.draw(graphics, RIGHT_ICON_X, RIGHT_ICON_Y);
 		} else {
 			leftClickIcon.draw(graphics, LEFT_ICON_X, LEFT_ICON_Y);

@@ -15,7 +15,9 @@ import nothing.xiaofan_delta.void_things.VoidThings;
 import nothing.xiaofan_delta.void_things.common.register.VTBlocks;
 import nothing.xiaofan_delta.void_things.common.register.VTItems;
 import nothing.xiaofan_delta.void_things.common.register.VTMusicDisc;
+import nothing.xiaofan_delta.void_things.common.register.VTTags;
 import nothing.xiaofan_delta.void_things.utils.NamespaceUtils;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -60,7 +62,7 @@ public class VTItemTagsProvider extends ItemTagsProvider {
 	}
 
 	@Override
-	protected void addTags(HolderLookup.Provider provider) {
+	protected void addTags(HolderLookup.@NotNull Provider provider) {
 		tag(FORGE_EGGS)
 				.add(VTItems.EGG.get());
 		tag(FORGE_INGOTS)
@@ -88,6 +90,13 @@ public class VTItemTagsProvider extends ItemTagsProvider {
 				.addTag(MINECRAFT_TRIM_TEMPLATES)
 				.add(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE)
 				.add(VTItems.EMPTY_SMITHING_TEMPLATE.get());
+
+		tag(VTTags.CAN_BREAK_VOID_BEDROCK)
+				.add(Items.NETHERITE_PICKAXE);
+
+		tag(VTTags.WORLD_INTERACTION_JEI_CATALYST)
+				.addTag(VTTags.CAN_BREAK_VOID_BEDROCK)
+				.add(VTBlocks.VOID_BEDROCK.get().asItem());
 
 		// 与方块同名的标签直接复制, 保证两侧内容一致
 		copy(VTBlockTagsProvider.FORGE_GLASS, FORGE_GLASS);

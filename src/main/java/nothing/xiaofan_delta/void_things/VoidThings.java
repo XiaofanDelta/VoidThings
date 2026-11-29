@@ -23,6 +23,7 @@ import nothing.xiaofan_delta.void_things.common.register.VTEffects;
 import nothing.xiaofan_delta.void_things.common.register.VTFluids;
 import nothing.xiaofan_delta.void_things.common.register.VTItems;
 import nothing.xiaofan_delta.void_things.common.register.VTMusicDisc;
+import nothing.xiaofan_delta.void_things.common.register.VTRecipes;
 import nothing.xiaofan_delta.void_things.config.CommonConfig;
 import nothing.xiaofan_delta.void_things.datagen.language.LanguageGenerate;
 
@@ -60,6 +61,7 @@ public class VoidThings {
 		VTItems.register();
 		VTFluids.register();
 		VTMusicDisc.register();
+		VTRecipes.register();
 		VTEffects.register();
 		LanguageGenerate.addEnglish();
 

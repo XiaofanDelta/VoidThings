@@ -11,7 +11,7 @@ public final class OtherLanguage {
 
 	public static void addLang() {
 		LanguageGenerate.addRaw("itemGroup.void_things.void_tab", "Void Things", "无物");
-		LanguageGenerate.addRaw("jei.void_things.left_click", "Left Clicking", "左键点击");
+		LanguageGenerate.addRaw("jei.void_things.world_interaction", "World Interaction", "世界交互");
 		LanguageGenerate.addRaw(
 				"item.void_things.bedrock_shard.desc",
 				"Bedrock is supposed to be unbreakable. So why is it in pieces?",

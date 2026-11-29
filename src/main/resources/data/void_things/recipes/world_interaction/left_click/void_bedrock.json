@@ -1,0 +1,20 @@
+{
+	"type": "void_things:world_interaction",
+	"trigger": "left_click",
+	"tool": {
+		"tag": "void_things:can_break_void_bedrock"
+	},
+	"target": "void_things:void_bedrock",
+	"output_block": "minecraft:bedrock",
+	"output_item": {
+		"item": "void_things:empty_shard",
+		"count": 1
+	},
+	"tool_damage": 1,
+	"sound": "minecraft:block.portal.trigger",
+	"particles": {
+		"type": "minecraft:portal",
+		"count": 30,
+		"spread": 0.5
+	}
+}
