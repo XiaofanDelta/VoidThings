@@ -16,6 +16,10 @@
  - 修复 `void_things:water` 名称显示与属性
  - 新增基岩碎片 Tooltip 描述
  - 修复`锻造模版(空之转换)`的槽位纹理丢失和翻译键问题
+- 将虚空基岩交互改为 `void_things:world_interaction` 配方, 工具由 `#void_things:can_break_void_bedrock` 标签控制
+- 新增 `#void_things:world_interaction_jei_catalyst` 催化剂标签, JEI 催化剂改为读取该标签
+- 移除 `usableItems` 配置项, 工具白名单只由标签控制
+- JEI 世界交互类别改为读取真实配方, 支持左键 / 右键触发与标签工具轮播
 
 ## 0.0.2
  - 重命名模组名为 *【无物】*
@@ -49,6 +53,11 @@
  - Fixed `void_things:water` name display and properties
  - Added a tooltip description for the Bedrock Shard
  - Fixed translation keys and slot icons for the `Smithing Template(Empty Conversion)`
+- Changed the Void Bedrock interaction to `void_things:world_interaction` recipes, with tools controlled by
+  `#void_things:can_break_void_bedrock`
+- Added the `#void_things:world_interaction_jei_catalyst` catalyst tag; JEI catalysts now read from it
+- Removed the `usableItems` config option; the tool whitelist is controlled only by tags
+- The JEI world interaction category now reads real recipes, supporting left/right click and cycling tag tools
 
 ## 0.0.2
  - Renamed Mod Name to *Void Things*

@@ -44,7 +44,7 @@ public class WorldInteractionRecipeSerializer implements RecipeSerializer<WorldI
 		ItemStack outputItem = json.has("output_item")
 				? CraftingHelper.getItemStack(GsonHelper.getAsJsonObject(json, "output_item"), true)
 				: ItemStack.EMPTY;
-		if (outputItem.getCount() <= 0) {
+		if (json.has("output_item") && outputItem.getCount() <= 0) {
 			throw new JsonSyntaxException("'output_item' count must be positive");
 		}
 

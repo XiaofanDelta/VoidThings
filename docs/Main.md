@@ -79,6 +79,7 @@
 - [x] 异常之水 (`void_things:water`) 流体注册及静态贴图渲染 (斜体+删除线).
 - [x] 蛋入水交互 (普通水变异常水, 蛋变鸡蛋).
 - [x] **美术资产全部就绪**: 黑白锭、黑白方块、黑化方块 (stage 0-2)、暗影残响图标、异常水贴图.
+- [x] 虚空基岩交互改为 `world_interaction` 配方, 工具与 JEI 催化剂由标签控制.
 - [x] **项目规范与文档**: [CONTRIBUTING.md](../CONTRIBUTING.md) (详尽版)、[docs/TODO.md](./TODO.md) (任务与已知问题)、[docs/Agent.md](./Agent.md) (Agent 阅读指引).
 
 > 未完成事项统一记录在 [docs/TODO.md](./TODO.md), 本文只保留已完成进度.
